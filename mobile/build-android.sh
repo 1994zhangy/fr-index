@@ -9,7 +9,7 @@ mkdir -p "$dir"/{classes,dex,res/drawable-nodpi}
 cp mobile/emblem.png "$dir/res/drawable-nodpi/"
 "$tools/aapt2" compile --dir "$dir/res" -o "$dir/res.zip"
 "$tools/aapt2" link -I "$platform" --manifest mobile/AndroidManifest.xml -A "$dir/assets" -o "$dir/base.apk" "$dir/res.zip"
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform" -d "$dir/classes" mobile/GameActivity.java
+javac -encoding UTF-8 --release 8 -classpath "$platform" -d "$dir/classes" mobile/GameActivity.java
 jar cf "$dir/game.jar" -C "$dir/classes" .
 "$tools/d8" --min-api 26 --lib "$platform" --output "$dir/dex" "$dir/game.jar"
 zip -qj "$dir/base.apk" "$dir/dex/classes.dex"
