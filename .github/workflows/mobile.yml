@@ -2,7 +2,7 @@ name: Mobile packages
 on:
   push:
     branches: [mobile-build]
-    paths: ['mobile/**', 'index.html']
+    paths: ['mobile/**', 'index.html', '.github/workflows/mobile.yml']
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Assemble offline Android and iOS projects
         run: python3 mobile/prepare.py
       - uses: actions/upload-artifact@v4
@@ -30,3 +34,16 @@ jobs:
           name: BeforeTheSea-Android-test
           path: build/BeforeTheSea-test.apk
           if-no-files-found: error
+
+  check-ios:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 mobile/prepare.py
+      - name: Compile the iOS app without signing
+        run: |
+          xcodebuild -quiet -project build/ios/BeforeTheSea.xcodeproj -target BeforeTheSea -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/ios" build
+          cmp build/ios/index.html "$RUNNER_TEMP/ios/Debug-iphoneos/BeforeTheSea.app/index.html"
