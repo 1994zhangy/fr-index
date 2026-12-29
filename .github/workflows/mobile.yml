@@ -1,0 +1,32 @@
+name: Mobile packages
+on:
+  push:
+    branches: [mobile-build]
+    paths: ['mobile/**', 'index.html']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble offline Android and iOS projects
+        run: python3 mobile/prepare.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BeforeTheSea-iOS-Xcode
+          path: build/ios/
+          if-no-files-found: error
+      - name: Build and verify Android test APK
+        run: bash mobile/build-android.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BeforeTheSea-Android-test
+          path: build/BeforeTheSea-test.apk
+          if-no-files-found: error
