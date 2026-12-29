@@ -1,0 +1,22 @@
+name: Xcode 26 compatibility
+on:
+  push:
+    branches: [mobile-build]
+    paths: ['mobile/Game.swift', 'mobile/project.pbxproj', 'mobile/prepare.py', '.github/workflows/xcode26.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check-ios:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 mobile/prepare.py
+      - name: Compile the iOS app without signing
+        run: |
+          xcodebuild -quiet -project build/ios/BeforeTheSea.xcodeproj -target BeforeTheSea -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/ios" build
+          cmp build/ios/index.html "$RUNNER_TEMP/ios/Debug-iphoneos/BeforeTheSea.app/index.html"
