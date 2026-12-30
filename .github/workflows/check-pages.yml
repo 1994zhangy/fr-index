@@ -1,0 +1,53 @@
+name: Check published PWA
+on:
+  push:
+    branches: [pwa-check]
+    paths: ['.github/workflows/check-pages.yml']
+permissions:
+  contents: read
+jobs:
+  published:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright@1.66.0
+      - name: Check delivered files and offline session
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFile} from 'node:fs/promises'
+          import {chromium} from 'playwright'
+          const root='https://1994zhangy.github.io/fr-index/'
+          const local=await readFile('index.html')
+          const version=local.toString().match(/name="sea-release" content="(\w+)"/)[1]
+          const browser=await chromium.launch({channel:'chrome'})
+          try {
+            const ctx=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:844,height:390}})
+            ctx.setDefaultTimeout(30000)
+            let p=await ctx.newPage()
+            for(const name of ['sw.js','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png']){
+              const res=await ctx.request.get(root+name+'?check='+version)
+              assert.ok(res.ok() && (await res.body()).equals(await readFile(name)),name)
+            }
+            const res=await p.goto(root+'?v='+version)
+            assert.ok((await res.body()).equals(local))
+            await p.locator('.install-game[data-offline=ready]').waitFor()
+            const cdp=await ctx.newCDPSession(p)
+            await cdp.send('Page.enable')
+            const {errors}=await cdp.send('Page.getInstallabilityErrors')
+            console.log('Install check',errors)
+            assert.deepEqual(errors,[])
+            console.log('PASS published files and installation',version)
+            await p.close()
+            await ctx.setOffline(true)
+            p=await ctx.newPage()
+            const offline=await p.goto(root)
+            assert.ok(offline.fromServiceWorker())
+            await p.getByRole('button',{name:'章节列表',exact:true}).tap()
+            assert.equal(await p.locator('button.lib-card').count(),5)
+            console.log('PASS offline from canonical home screen URL')
+          } finally {await browser.close()}
+          JS
