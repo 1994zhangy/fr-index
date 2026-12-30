@@ -1,0 +1,25 @@
+name: PWA verification
+on:
+  push:
+    branches: [pwa-check]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright@1.66.0
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: node tests/pwa.mjs
+        env:
+          PWA_DIR: .
+          PWA_ENGINE: ${{ matrix.engine }}
