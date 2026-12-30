@@ -32,8 +32,10 @@ jobs:
               const res=await ctx.request.get(root+name+'?check='+version)
               assert.ok(res.ok() && (await res.body()).equals(await readFile(name)),name)
             }
-            const res=await p.goto(root+'?v='+version)
+            const res=await ctx.request.get(root+'?v='+version)
             assert.ok((await res.body()).equals(local))
+            await p.goto(root+'?v='+version)
+            assert.equal(await p.locator('meta[name="sea-release"]').getAttribute('content'),version)
             await p.locator('.install-game[data-offline=ready]').waitFor()
             const cdp=await ctx.newCDPSession(p)
             await cdp.send('Page.enable')
