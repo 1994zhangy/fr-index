@@ -23,9 +23,8 @@ jobs:
           const root='https://1994zhangy.github.io/fr-index/'
           const local=await readFile('index.html')
           const version=local.toString().match(/name="sea-release" content="(\w+)"/)[1]
-          const browser=await chromium.launch({channel:'chrome'})
+          const ctx=await chromium.launchPersistentContext('',{channel:'chrome',isMobile:true,hasTouch:true,viewport:{width:844,height:390}})
           try {
-            const ctx=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:844,height:390}})
             ctx.setDefaultTimeout(30000)
             let p=await ctx.newPage()
             for(const name of ['sw.js','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png']){
@@ -39,7 +38,7 @@ jobs:
             await p.locator('.install-game[data-offline=ready]').waitFor()
             const cdp=await ctx.newCDPSession(p)
             await cdp.send('Page.enable')
-            const {errors}=await cdp.send('Page.getInstallabilityErrors')
+            const {installabilityErrors: errors}=await cdp.send('Page.getInstallabilityErrors')
             console.log('Install check',errors)
             assert.deepEqual(errors,[])
             console.log('PASS published files and installation',version)
@@ -51,5 +50,5 @@ jobs:
             await p.getByRole('button',{name:'章节列表',exact:true}).tap()
             assert.equal(await p.locator('button.lib-card').count(),5)
             console.log('PASS offline from canonical home screen URL')
-          } finally {await browser.close()}
+          } finally {await ctx.close()}
           JS
