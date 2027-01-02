@@ -7,8 +7,68 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="渡海 ARPG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="sea-release" content="05f6633f59399f25"><title>渡海之前 · 山里人的去路</title>  <script type="module" crossorigin src="./assets/index-D-2wxjTS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D3zAIuHM.css">
+<meta name="sea-release" content="93584a684adcf893"><title>渡海之前 · 山里人的去路</title>
+<style>
+/* The first frame travels with the document: no font, image, JS or stylesheet fetch. */
+#sea-boot{position:fixed;inset:0;z-index:2147480000;isolation:isolate;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f1e5c8;background:radial-gradient(ellipse at 52% 60%,#275652 0,#102f32 52%,#071c21 100%);font:14px/1.5 "Songti SC","STSong",Georgia,serif;text-align:center;padding:max(15px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#sea-boot *{box-sizing:border-box}#sea-boot[hidden],#sea-boot [hidden]{display:none!important}
+#sea-boot .sea-ridges{position:absolute;bottom:0;left:0;width:100%;height:64%;z-index:-1;pointer-events:none;color:#b3b283}
+#sea-boot .sea-boot-card{position:relative;width:min(90vw,360px)}
+#sea-boot .sea-boot-eyebrow{color:#dfcba4;letter-spacing:.26em;font:10px/1.5 system-ui,sans-serif}
+#sea-boot h1{font:500 clamp(32px,7vmin,56px)/1.25 "Songti SC","STSong",Georgia,serif;letter-spacing:.22em;margin:.22em 0 .26em;padding-left:.22em;color:#fff1cf;text-shadow:0 2px 14px #082e34}
+#sea-boot .sea-boot-flourish{display:flex;align-items:center;justify-content:center;gap:10px;color:#cbb475;opacity:.9;font-size:11px}
+#sea-boot .sea-boot-flourish:before,#sea-boot .sea-boot-flourish:after{content:"";height:1px;width:38px;background:linear-gradient(90deg,transparent,currentColor)}
+#sea-boot .sea-boot-flourish:after{transform:rotate(180deg)}
+#sea-boot .sea-boot-lanes{display:flex;gap:5px;margin:clamp(12px,3.2vmin,27px) auto 9px;width:76%;height:3px}
+#sea-boot .sea-boot-lanes i{flex:1;background:#59807b;opacity:.46;position:relative;overflow:hidden;border-radius:4px}
+#sea-boot .sea-boot-lanes i[data-done]{background:#d7bd7f;opacity:1}
+#sea-boot .sea-boot-lanes i[data-current]{background:#91aea0;opacity:1}
+#sea-boot .sea-boot-lanes i[data-current]:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffe7a7,transparent);animation:sea-lantern 1.35s ease-in-out infinite}
+@keyframes sea-lantern{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){#sea-boot .sea-boot-lanes i[data-current]:after{animation:none}}
+#sea-boot [role=status]{margin:0;font:14px/1.5 system-ui,sans-serif;color:#f3e8cb;letter-spacing:.08em}
+#sea-boot .sea-boot-tip{margin:5px 0 0;font:12px/1.5 system-ui,sans-serif;color:#bdd0c9}
+#sea-boot button{margin-top:10px;min-height:40px;padding:4px 16px;border:1px solid #a3af8b;background:#163e3e;color:#ffedca;border-radius:5px;font:14px system-ui,sans-serif;cursor:pointer}
+#sea-boot button:focus-visible{outline:2px solid #ffcf71;outline-offset:3px}
+</style>
+<script>
+/* A failed module cannot render React. Keep retry available in the HTML shell itself. */
+(function () {
+  function help(failed) {
+    var box=document.getElementById('sea-boot');
+    if (!box || box.dataset.failed) return;
+    if (failed) box.dataset.failed='1';
+    var hint=box.querySelector('.sea-boot-tip'), retry=box.querySelector('button');
+    if (hint) hint.textContent=failed?'资源未能载入，可检查网络后重试。':'网络较慢，可继续等候或重新载入。';
+    if (retry) retry.hidden=false;
+  }
+  window.addEventListener('error',function(e){
+    var n=e.target;
+    if(n && ((n.tagName==='SCRIPT' && n.type==='module') || (n.tagName==='LINK' && n.hasAttribute('data-sea-css')))){
+      if(n.tagName==='LINK') n.dataset.failed='1';
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){help(true)},{once:true}); else help(true);
+    }
+  },true);
+  window.setTimeout(function(){help(false)},12000);
+})();
+</script>
+  <script type="module" crossorigin src="./assets/index-BKdfEcS_.js"></script>
+  <link rel="stylesheet" data-sea-css media="print" onload="this.media='all'" crossorigin href="./assets/index-BEkGcw0T.css">
 </head>
-<body style="margin:0;background:#082e34"><main id="root"></main></body>
+<body style="margin:0;background:#082e34"><section id="sea-boot" aria-label="资源加载">
+  <svg class="sea-ridges" viewBox="0 0 1100 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 190 76 150 115 168 190 101 220 125 267 91 315 140 358 122 430 185 510 158 584 188 653 132 700 159 765 88 810 104 848 70 938 144 980 113 1100 161V300H0Z" fill="#2c5151" opacity=".61"/>
+    <path d="M0 205 96 168 126 178 174 143 239 187 282 166 345 204 386 180 459 218 556 196 642 225 746 186 801 201 867 149 915 172 967 135 1050 184 1100 162V300H0Z" fill="#1a3e40"/>
+    <path d="M0 220 71 187 137 211 188 188 281 227 357 206 450 247 543 223 660 250 757 226 868 246 947 202 1014 220 1100 193V300H0Z" fill="#0d2c30"/>
+    <path d="M0 269Q137 246 251 260T498 272M649 277Q757 263 830 270T1010 259" fill="none" stroke="currentColor" stroke-width=".8" opacity=".36"/>
+  </svg>
+  <div class="sea-boot-card">
+    <div class="sea-boot-eyebrow">人 界 行 记</div>
+    <h1>渡海之前</h1><div class="sea-boot-flourish" aria-hidden="true">◆</div>
+    <div class="sea-boot-lanes" aria-hidden="true"><i data-current></i><i></i><i></i><i></i></div>
+    <p id="sea-boot-phase" role="status" aria-live="polite">载入游戏引擎</p>
+    <p class="sea-boot-tip">先备眼前山水，再启五章旅程。</p>
+    <button hidden type="button" onclick="location.reload()">重新加载</button><noscript>请开启 JavaScript 后进入游戏。</noscript>
+  </div>
+</section><main id="root"></main></body>
 </html>
